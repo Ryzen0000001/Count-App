@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.countapp.databinding.ActivityMainBinding
+import android.widget.Toast
 
 class MainActivity : AppCompatActivity() {
 
@@ -21,14 +22,14 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         with(binding) {
-            textNumber.text = number.toString()
+            txtNumber.text = number.toString()
             btnCount.setOnClickListener {
                 number++
-                textNumber.text = number.toString()
+                txtNumber.text = number.toString()
             }
-//            btnToast.setOnClickListener {
-//                Toast.makeText(this@MainActivity, "Count $number", Toast.LENGTH_SHORT).show()
-//            }
+            btnToast.setOnClickListener {
+                Toast.makeText(this@MainActivity, "Count $number", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 }
